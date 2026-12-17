@@ -1,0 +1,83 @@
+/* Local palette and controls for the embedded board. No global reset or external resources. */
+:scope {
+  --ef-paper: #f1f2f0;
+  --ef-ink: #202221;
+  --ef-ink-2: #525958;
+  --ef-panel: #fff;
+  --ef-chip: #e1e4e2;
+  --ef-rule: #c6ccca;
+  --ef-danger: #b22d30;
+  --ef-signal: #ffdf36;
+  --ef-on-signal: #171912;
+  --ef-tag-bg: var(--ef-chip);
+  --ef-tag-fg: var(--ef-ink);
+  --ef-trace: color-mix(in srgb, var(--ef-ink) 9%, transparent);
+  --ef-hatch: repeating-linear-gradient(120deg, transparent 0 4px, var(--ef-trace) 4px 6px);
+  --ef-cut-k: 0.64;
+  --ef-cut: 7px;
+  --ef-mech: ease-out;
+  --ef-snap: cubic-bezier(0.15, 0.65, 0.23, 1);
+  font-family: var(--ef-font-ui);
+  color-scheme: light;
+}
+:scope[data-theme='dark'] {
+  --ef-paper: #151715;
+  --ef-ink: #eff2ec;
+  --ef-ink-2: #b4bab5;
+  --ef-panel: #202321;
+  --ef-chip: #373c39;
+  --ef-rule: #454b47;
+  --ef-danger: #ff9286;
+  color-scheme: dark;
+}
+:scope,
+:scope *,
+:scope *::before,
+:scope *::after {
+  box-sizing: border-box;
+}
+button:enabled {
+  cursor: pointer;
+}
+button.ef-btn {
+  background: var(--ef-chip);
+  font-weight: 650;
+  gap: 0.5em;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%);
+}
+button.ef-btn.go {
+  background: var(--ef-signal);
+  color: var(--ef-on-signal);
+}
+button.ef-btn:hover:enabled {
+  background: var(--ef-ink);
+  color: var(--ef-paper);
+}
+button.ef-btn:disabled {
+  opacity: 0.52;
+}
+.ef-eyebrow {
+  text-transform: uppercase;
+}
+.ef-eyebrow.slash::before {
+  content: '//';
+  margin-inline-end: 0.45em;
+}
+.ef-tri {
+  display: flex;
+  height: 3px;
+  gap: 2px;
+}
+.ef-tri i {
+  width: 12px;
+  background: var(--ef-signal);
+}
+.ef-tri i:first-child {
+  width: 44px;
+}
+@media (prefers-reduced-motion: reduce) {
+  :scope * {
+    transition-duration: 0s !important;
+    animation: none !important;
+  }
+}

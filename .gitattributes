@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.ttf binary
+lib/*.js linguist-generated=true
+board-v1/assets/Saira-OFL.txt -whitespace

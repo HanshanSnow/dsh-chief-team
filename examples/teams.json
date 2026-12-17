@@ -1,0 +1,39 @@
+[
+  {
+    "id": "example-review",
+    "name": "研发评审组（示例）",
+    "enabled": false,
+    "chief": { "provider": "example", "model": "chief", "concurrent": 1 },
+    "members": [
+      {
+        "provider": "example",
+        "model": "reviewer",
+        "tier": "flagship",
+        "cost": "quality",
+        "capability": "评审关键设计、跨模块约束与并发风险。适合少量高难度复核，只读交付。"
+      },
+      {
+        "provider": "example",
+        "model": "engineer",
+        "tier": "standard",
+        "cost": "balanced",
+        "capability": "实现边界清楚的模块，在分配的目录内修改并运行回归测试。",
+        "pool": "example-shared",
+        "rpm": 20,
+        "tpm": 60000,
+        "concurrent": 2
+      },
+      {
+        "provider": "example",
+        "model": "checker",
+        "tier": "light",
+        "cost": "economy",
+        "capability": "核对输入输出和文档一致性，整理证据和待办，不做高风险决策。",
+        "pool": "example-shared",
+        "rpm": 20,
+        "tpm": 60000,
+        "concurrent": 2
+      }
+    ]
+  }
+]

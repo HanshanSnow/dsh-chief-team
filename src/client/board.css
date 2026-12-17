@@ -1,0 +1,249 @@
+/* Everything here is scoped to the plugin's pane, including the local palette. */
+:scope.ct-board.ef.frame {
+  position: relative;
+  isolation: isolate;
+  display: block;
+  height: 100%;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  margin: 0;
+  padding: 0;
+  container-type: inline-size;
+  line-height: 1.5;
+  color: var(--ef-ink);
+  background: var(--ef-paper);
+}
+:scope .surface {
+  min-height: 100%;
+}
+:scope .top-inner,
+:scope main {
+  width: 100%;
+  box-sizing: border-box;
+  display: block;
+}
+:scope .top-inner {
+  display: flex;
+}
+:scope nav {
+  padding: 0;
+  margin: 0;
+  box-shadow: none;
+  background: none;
+  border: 0;
+}
+:scope main {
+  padding-block: 0 20px;
+  background: transparent;
+  overflow: visible;
+}
+:scope button {
+  text-transform: none;
+  letter-spacing: inherit;
+  box-shadow: none;
+}
+:scope .brand {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+:scope .roster-link {
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  padding: 8px 10px;
+  color: var(--on-bar);
+}
+:scope .roster-link:hover {
+  color: var(--bar);
+  background: var(--on-bar);
+}
+:scope .byline {
+  flex-wrap: wrap;
+  row-gap: 4px;
+}
+:scope .byline span,
+:scope .phase-head > b,
+:scope .stage h3,
+:scope .model {
+  white-space: normal;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+:scope .byline span,
+.project,
+.task-main,
+.reviewer span,
+.reviewer b,
+.route > span,
+.phase-head > b {
+  min-width: 0;
+}
+:scope .phase-head > b,
+:scope .model span,
+:scope .byline strong {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  text-align: left;
+}
+:scope .project h1,
+:scope .task-main strong {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+:scope .phase-id,
+:scope .num,
+:scope .ratio {
+  flex: none;
+}
+:scope .stage h3 {
+  white-space: nowrap;
+}
+:scope .stage h3 span {
+  white-space: normal;
+}
+:scope .history-link {
+  margin-top: 14px;
+}
+:scope .record-link {
+  margin-top: 8px;
+  border-bottom: 1px solid currentColor;
+  font-size: 12px;
+}
+:scope .task-name {
+  margin-top: 16px;
+}
+:scope .note {
+  margin-block: 12px;
+}
+:scope .note h3 {
+  font-size: 15px;
+}
+:scope .back-button {
+  margin-block: 12px;
+}
+:scope .rounds {
+  margin-top: 22px;
+}
+:scope .rounds details {
+  padding-block: 8px;
+}
+:scope .actions,
+:scope .assign-actions {
+  flex-wrap: wrap;
+}
+:scope .actions > * {
+  white-space: normal;
+}
+:scope .inside,
+:scope .panel,
+:scope aside {
+  min-width: 0;
+}
+:scope :disabled {
+  opacity: 0.5;
+}
+@container (max-width:735px) {
+  :scope .top-inner {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0;
+  }
+  :scope .top-actions {
+    justify-self: end;
+    gap: 2px;
+  }
+  :scope .top nav {
+    grid-column: 1/-1;
+    grid-row: 2;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@container (max-width:365px) {
+  :scope .roster-link {
+    font-size: 11px;
+    padding: 7px 4px;
+  }
+  :scope .brand {
+    font-size: 11px;
+  }
+  :scope .top-actions .tool {
+    width: 31px;
+    min-width: 31px;
+  }
+  :scope .brand b {
+    font-size: 10px;
+  }
+  :scope .reviewer b {
+    font-size: 12px;
+  }
+}
+@container (max-width:309px) {
+  :scope .brand b,
+  :scope .top nav button svg,
+  :scope .top nav button span,
+  :scope .filters button b,
+  :scope .hatched {
+    display: none;
+  }
+  :scope .top nav button {
+    padding: 7px 3px;
+    white-space: normal;
+    font-size: 11px;
+  }
+  :scope .filters button {
+    font-size: 11px;
+    white-space: normal;
+  }
+  :scope .section-title {
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  :scope .phase-head {
+    padding-inline: 5px;
+  }
+  :scope .phase-id {
+    font-size: 10px;
+  }
+  :scope .hero {
+    grid-template-columns: 58px minmax(0, 1fr);
+  }
+  :scope .hero .dial {
+    width: 58px;
+    min-width: 58px;
+  }
+  :scope .hero .dial span {
+    display: none;
+  }
+  :scope .task {
+    padding-inline: 6px;
+  }
+  :scope .task .task-main strong {
+    font-size: 11px;
+  }
+  :scope .task .num {
+    min-width: 21px;
+  }
+  :scope .route {
+    gap: 5px;
+    flex-wrap: wrap;
+  }
+  :scope .route > span:nth-child(2) {
+    flex: 1;
+  }
+  :scope .byline strong {
+    max-width: 95px;
+  }
+}
+@media (pointer: coarse) {
+  :scope .top-actions .tool,
+  :scope .roster-link {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}

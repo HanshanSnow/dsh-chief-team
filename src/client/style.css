@@ -1,0 +1,410 @@
+.ct-root {
+  --ct-ink: var(--color-text-primary, #202c36);
+  --ct-dim: #62717c;
+  --ct-line: #dfe5e7;
+  --ct-bg: #f4f7f7;
+  --ct-surface: #fff;
+  --ct-accent: #116c5e;
+  --ct-tint: #e8f4ef;
+  --ct-warn: #9b5514;
+  --ct-bad: #b34140;
+  box-sizing: border-box;
+  font:
+    13px/1.55 system-ui,
+    'Microsoft YaHei UI',
+    sans-serif;
+  color: var(--ct-ink);
+  height: 100%;
+  min-width: 0;
+  padding: 16px;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  container-type: inline-size;
+  font-variant-numeric: tabular-nums;
+}
+@media (prefers-color-scheme: dark) {
+  .ct-root {
+    --ct-ink: #e2e8ea;
+    --ct-dim: #a4b2bd;
+    --ct-line: #394249;
+    --ct-surface: #20262a;
+    --ct-bg: #292f35;
+    --ct-accent: #75d4b6;
+    --ct-tint: #163933;
+    --ct-warn: #f1b372;
+    --ct-bad: #ff9797;
+  }
+}
+.ct-root * {
+  box-sizing: border-box;
+}
+.ct-root :is(h2, h3, p) {
+  margin: 0;
+}
+.ct-root h2,
+.ct-root h3 {
+  line-height: 1.45;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+}
+.ct-root h2 {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.ct-root h2 svg,
+.ct-root .ct-empty svg {
+  color: var(--ct-accent);
+}
+.ct-root h3 {
+  font-size: 14px;
+}
+.ct-root section {
+  padding: 17px 0;
+  border-top: 1px solid var(--ct-line);
+}
+.ct-root section:first-child {
+  border: 0;
+}
+.ct-root header,
+.ct-root .ct-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-width: 0;
+}
+.ct-root header > * {
+  min-width: 0;
+}
+.ct-root .ct-top {
+  margin-bottom: 14px;
+}
+.ct-root p,
+.ct-root .ct-notice {
+  margin: 9px 0 0;
+  color: var(--ct-dim);
+  font-size: 13px;
+}
+.ct-root small,
+.ct-root .ct-hint {
+  color: var(--ct-dim);
+  font-size: 12px;
+}
+.ct-root button,
+.ct-root input,
+.ct-root select,
+.ct-root textarea {
+  font: inherit;
+  color: inherit;
+  border-radius: 7px;
+  border: 1px solid var(--ct-line);
+  background: var(--ct-surface);
+  padding: 6px 10px;
+  min-width: 0;
+  max-width: 100%;
+  line-height: 1.5;
+}
+.ct-root button {
+  cursor: pointer;
+  white-space: nowrap;
+  font-weight: 500;
+}
+.ct-root button:hover {
+  background: var(--ct-bg);
+  border-color: var(--ct-accent);
+}
+.ct-root :focus-visible {
+  outline: 2px solid var(--ct-accent);
+  outline-offset: 2px;
+}
+.ct-root button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.ct-root button.ct-primary {
+  color: #fff;
+  border-color: #146c5e;
+  background: #146c5e;
+}
+.ct-root button.ct-primary:hover {
+  background: #0c574b;
+}
+.ct-root .ct-empty {
+  text-align: center;
+  padding: 42px 10px;
+}
+.ct-empty h3 {
+  margin-top: 10px;
+}
+.ct-empty button {
+  margin-top: 18px;
+}
+.ct-root .ct-chief {
+  padding: 12px;
+  margin: 14px 0 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--ct-tint);
+  color: var(--ct-accent);
+  border-radius: 9px;
+}
+.ct-chief span {
+  font-size: 12px;
+  font-weight: 600;
+}
+.ct-chief b {
+  color: var(--ct-ink);
+}
+.ct-root .ct-tree {
+  padding-left: 18px;
+}
+.ct-tree > button {
+  position: relative;
+  display: block;
+  text-align: left;
+  width: 100%;
+  margin-top: 11px;
+  padding: 10px 11px;
+  white-space: normal;
+}
+.ct-tree > button:before {
+  content: '';
+  position: absolute;
+  width: 10px;
+  top: -13px;
+  bottom: 50%;
+  left: -11px;
+  border: solid var(--ct-line);
+  border-width: 0 0 1px 1px;
+  border-bottom-left-radius: 6px;
+}
+.ct-tree > button:not(:last-child):after {
+  content: '';
+  position: absolute;
+  left: -11px;
+  top: calc(50% - 5px);
+  bottom: -2px;
+  border-left: 1px solid var(--ct-line);
+}
+.ct-root .ct-elide {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+.ct-task {
+  margin: 4px 0;
+  font-weight: 400;
+}
+.ct-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  white-space: nowrap;
+  color: var(--ct-dim);
+}
+.ct-state:before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.ct-state.working,
+.ct-state.done {
+  color: var(--ct-accent);
+}
+.ct-state.queued,
+.ct-state.waiting,
+.ct-root .ct-alert {
+  color: var(--ct-warn);
+}
+.ct-state.failed,
+.ct-root .ct-error {
+  color: var(--ct-bad);
+}
+.ct-meter strong {
+  font-size: 19px;
+  letter-spacing: -0.45px;
+}
+.ct-meter details {
+  margin-top: 12px;
+}
+.ct-meter summary {
+  cursor: pointer;
+  list-style: none;
+}
+.ct-meter b {
+  font-weight: 500;
+}
+.ct-meter .ct-track {
+  display: block;
+  height: 6px;
+  background: var(--ct-bg);
+  margin-top: 6px;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.ct-track i {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+}
+.ct-log article {
+  padding-top: 14px;
+}
+.ct-log small {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--ct-accent);
+  font-weight: 600;
+}
+.ct-root .ct-text {
+  white-space: pre-wrap;
+  line-height: 1.7;
+  color: var(--ct-ink);
+}
+.ct-top + .ct-hint {
+  margin: -6px 0 12px;
+}
+.ct-root label {
+  display: grid;
+  font-size: 12px;
+  color: var(--ct-dim);
+  gap: 4px;
+  min-width: 0;
+}
+.ct-root :is(input, textarea, select) {
+  color: var(--ct-ink);
+  width: 100%;
+  font-size: 13px;
+}
+.ct-root textarea {
+  resize: vertical;
+}
+.ct-root .ct-form {
+  display: grid;
+  gap: 10px;
+  padding: 12px 0;
+}
+.ct-root .ct-grid {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.ct-root .ct-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.ct-root .ct-check {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.ct-check input {
+  width: auto;
+  accent-color: var(--ct-accent);
+}
+.ct-root .ct-footer {
+  position: sticky;
+  bottom: -16px;
+  margin: 0 -16px;
+  padding: 12px 16px;
+  background: var(--ct-surface);
+  border-top: 1px solid var(--ct-line);
+}
+@container (max-width:220px) {
+  .ct-root .ct-grid {
+    grid-template-columns: 1fr;
+  }
+  .ct-root header {
+    flex-wrap: wrap;
+  }
+}
+.ct-edit fieldset {
+  border: none;
+  padding: 0;
+  margin: 0 0 16px;
+  min-width: 0;
+}
+.ct-edit .ct-options,
+.ct-edit details > * + * {
+  margin-top: 10px;
+}
+.ct-edit summary {
+  cursor: pointer;
+  color: var(--ct-accent);
+}
+.ct-edit :disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+.ct-edit .ct-footer .ct-error {
+  margin-bottom: 8px;
+}
+.ct-edit .ct-check input {
+  width: auto;
+}
+.ct-state.timeout {
+  color: var(--ct-bad);
+}
+.ct-root .ct-availability {
+  margin-top: 10px;
+}
+.ct-availability .ct-row {
+  margin-top: 6px;
+  font-size: 12px;
+}
+.ct-availability small {
+  white-space: nowrap;
+}
+.ct-root .ct-availability summary {
+  cursor: pointer;
+  color: var(--ct-dim);
+}
+.ct-root .ct-chief b {
+  overflow-wrap: anywhere;
+}
+.ct-root button.ct-board-link {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  margin-top: 10px;
+  padding: 10px 6px;
+  background: #1b1b1b;
+  color: #fff;
+  border: 0;
+  border-radius: 0;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%);
+  font-weight: 600;
+}
+.ct-root button.ct-board-link:hover {
+  color: #171717;
+  background: #fffa00;
+}
+.ct-root .ct-review {
+  margin: 16px 0 0;
+  padding: 14px 0;
+  border-top: 3px solid var(--ct-ink);
+}
+.ct-review .ct-form {
+  border-top: 1px solid var(--ct-line);
+}
+.ct-review .ct-check input {
+  accent-color: var(--ct-ink);
+}
+.ct-review .ct-review-num {
+  font: 700 11px/1.5 system-ui;
+  letter-spacing: 0.1em;
+}
+.ct-review .ct-hint {
+  font-size: 12px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}

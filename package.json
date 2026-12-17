@@ -1,0 +1,87 @@
+{
+  "name": "dsh-chief-team",
+  "version": "0.1.0-alpha.3.2",
+  "description": "DeepSeek Harness 多模型团队：Chief 对话、原生子会话、任务看板、指派与迭代审核",
+  "type": "module",
+  "main": "./lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib/client.js",
+    "lib/index.js",
+    "cordis.patch.yml",
+    "README.md",
+    "lib/gemini-worker.js",
+    "examples/teams.json",
+    "ALPHA3.md",
+    "board-v1/assets/Saira-OFL.txt"
+  ],
+  "scripts": {
+    "build": "node dev/build.mjs",
+    "test": "node dev/build.mjs && node --test tests/*.test.mjs && node probes/run-offline.mjs && node dev/check-ui.mjs",
+    "check:package": "node dev/check-package.mjs",
+    "test:unit": "node --test tests/*.test.mjs",
+    "pack:release": "node dev/build.mjs && node --input-type=module -e \"import {mkdirSync} from 'node:fs';mkdirSync('dist',{recursive:true})\" && npm pack --ignore-scripts --pack-destination dist && npm run check:package"
+  },
+  "dsh": {
+    "manifestVersion": 1,
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-resources",
+        "@deepseek-ai/dsh-client-ui-renderer",
+        "@deepseek-ai/dsh-client-ui-sidebar-right"
+      ]
+    }
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "~4.2.1",
+    "@deepseek-ai/dsh-llm": "0.3.0-rc.3",
+    "@deepseek-ai/dsh-storage-domain": "0.3.0-rc.3",
+    "@deepseek-ai/dsh-host-webserver": "0.3.0-rc.3",
+    "@deepseek-ai/dsh-tools": "0.3.0-rc.3",
+    "@deepseek-ai/dsh-session-query": "0.3.0-rc.3",
+    "@deepseek-ai/dsh-agent": "0.3.0-rc.3",
+    "@deepseek-ai/dsh-tool-subagent": "0.3.0-rc.3",
+    "@deepseek-ai/dsh-subagent": "0.3.0-rc.3",
+    "@deepseek-ai/dsh-system-prompt": "0.3.0-rc.3",
+    "@deepseek-ai/dsh-client-ui-sidebar-right": "0.3.0-rc.3",
+    "@deepseek-ai/dsh-client-resources": "0.3.0-rc.3",
+    "react": "^19.3.1",
+    "@deepseek-ai/dsh-client-ui-renderer": "0.3.0-rc.3",
+    "@deepseek-ai/dsh-launch-environment": "0.3.0-rc.3",
+    "@deepseek-ai/dsh-llm-pi-ai": "0.3.0-rc.3",
+    "@deepseek-ai/dsh-credentials": "0.3.0-rc.3",
+    "@deepseek-ai/dsh-working-directory": "0.3.0-rc.3"
+  },
+  "dependencies": {
+    "zod": "4.6.6",
+    "ipaddr.js": "2.2.0",
+    "yaml": "2.9.1",
+    "undici": "8.11.2"
+  },
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/HanshanSnow/dsh-chief-team.git"
+  },
+  "homepage": "https://github.com/HanshanSnow/dsh-chief-team#readme",
+  "bugs": {
+    "url": "https://github.com/HanshanSnow/dsh-chief-team/issues"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh-plugin",
+    "multi-agent",
+    "deepseek"
+  ]
+}
